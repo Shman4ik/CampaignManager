@@ -31,6 +31,7 @@
     private IJSObjectReference? _watch;
     private DotNetObjectReference<ConnectionIndicator>? _self;
     private bool _checking;
+    private bool _disposed;
 
     protected override void OnInitialized() => Activity.Changed += OnChanged;
 
@@ -45,7 +46,17 @@
         try
         {
             _module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/CampaignManager.UI/Layout/ConnectionIndicator.razor.js");
-            _watch = await _module.InvokeAsync<IJSObjectReference>("watch", _self);
+            // Редирект сразу после загрузки (вход) убирает оболочку, пока грузится модуль: DisposeAsync уже прошёл и ссылок
+            // ещё не видел, поэтому закрываем их здесь, а с освобождённым _self дальше не идём (ObjectDisposedException).
+            if (!_disposed)
+            {
+                _watch = await _module.InvokeAsync<IJSObjectReference>("watch", _self);
+            }
+
+            if (_disposed)
+            {
+                await ReleaseAsync();
+            }
         }
         catch (JSDisconnectedException)
         {
@@ -78,7 +89,14 @@
 
     public async ValueTask DisposeAsync()
     {
+        _disposed = true;
         Activity.Changed -= OnChanged;
+        await ReleaseAsync();
+        _self?.Dispose();
+    }
+
+    private async Task ReleaseAsync()
+    {
         try
         {
             if (_watch is not null)
@@ -96,7 +114,5 @@
         {
             // Страница выгружается.
         }
-
-        _self?.Dispose();
     }
 }
