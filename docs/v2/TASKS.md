@@ -199,7 +199,7 @@ Neon (`ep-white-leaf-435379…/neondb`, память `postgres-mcp-dev-db`).
 вставки — проверки SCHEMA (один Хранитель, нет сирот `files`); каждый лист прочитан типами Core. На ветке `dev`,
 сброшенной от `main`, перенос проходит и перезапускается с теми же счётчиками; объекты MinIO (212 строк `files`,
 ≈650 МБ) скопированы внутри MinIO в новый бакет `campaign-manager-dev`. Отчёт — [migration-report.md](migration-report.md),
-знание — [Migrate/CLAUDE.md](../../tools/CampaignManager.Migrate/CLAUDE.md), тесты — `tests/CampaignManager.Migrate.Tests`
+знание — `tools/CampaignManager.Migrate/CLAUDE.md` (удалён 2026-12-14, код — в истории git), тесты — `tests/CampaignManager.Migrate.Tests`
 (листы v1 обезличенные + прогон целиком на `CM_TEST_DB`). Решения владельца 2026-10-02 выполнены: современная
 эпоха выброшена (39 оружия, 3 навыка, «Хакер», 53 предмета; из таблиц кодов Core тоже), 3 повтора гостиниц
 выброшены, 4 реквизита стали предметами сценария «Среди древних деревьев», ошибки перевода исправлены в именах
