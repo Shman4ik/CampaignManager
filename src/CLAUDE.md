@@ -33,9 +33,6 @@
 - **Версии пакетов** — только в корневом `Directory.Packages.props`, в csproj без `Version`.
   Включено транзитивное закрепление: без него Npgsql тянул EF 10.0.4, а EF Design — 10.0.12, и
   сервер падал с CS1705. Новый пакет EF — закреплять там же.
-- **Корневые `Directory.*.props` для проектов v1 выключены по имени** (`IsCampaignManagerV1`):
-  Dockerfile v1 делает `COPY . .`, и центральные версии уронили бы его `PackageReference` с
-  `Version`. Список уходит вместе с v1 в T3.3.
 
 ## Хост и страницы
 
@@ -63,8 +60,8 @@
   (Debug — Development, publish — Production). Тест `App_page_tells_client_the_server_environment`.
 - **Межсайтовые запросы** проверяет middleware .NET 11 по `Sec-Fetch-Site`/`Origin` — `UseAntiforgery` в конвейере нет
   ([Server/Identity/CLAUDE.md](CampaignManager.Server/Identity/CLAUDE.md), «Межсайтовые запросы»).
-- **EF Core — 10.x на .NET 11**: у провайдера Npgsql нет стабильной версии под EF 11 (`Directory.Packages.props`).
-  Dependabot предложит EF 11 раньше — не сливать, пока не вышел `Npgsql.EntityFrameworkCore.PostgreSQL` 11.0.0.
+- **EF Core 11, `Npgsql.EntityFrameworkCore.PostgreSQL`, `EFCore.NamingConventions` и `DataProtection.EntityFrameworkCore`** — одной
+  мажорной версии, поднимаются вместе: Dependabot предлагает их порознь, и такие PR не собираются.
 - Новые анализаторы Blazor при `-warnaserror`: `BL0012` — лишний `StateHasChanged` в обработчике события и методе
   жизненного цикла (метод, который зовут ещё и снаружи, делится на обработчик без него и публичный с ним — `RowMenu.Close`,
   `AsyncContent.ReloadAsync`); `BL0016` — JS-вызов в `OnAfterRenderAsync` обязан стоять в `try/catch`.
@@ -116,9 +113,9 @@ JWT, автовход) и [Server/Access/CLAUDE.md](CampaignManager.Server/Acces
   `dotnet ef migrations add <Имя> --project src/CampaignManager.Data`. Строка — из `CM_DB`, без
   неё — `localhost:5432`.
 - Журнал миграций — `cm.__ef_migrations_history`, не общий `public` v1.
-- **Данные `cm` на ветке `dev` — перенос v1** (`tools/CampaignManager.Migrate`, T1.3; как запускать —
-  [его CLAUDE.md](../tools/CampaignManager.Migrate/CLAUDE.md)). Перезалить: сбросить ветку от `main`, накатить
-  миграции, перенос с `--reset`. Id строк v1 сохранены — ссылки на листы и сценарии v1 ведут туда же.
+- **Обновить данные ветки `dev`** — сбросить её от `main` и накатить миграции, которых на проде ещё нет. Инструмент
+  переноса v1 (`tools/CampaignManager.Migrate`) удалён 2026-12-14, он в истории git. Id строк v1 сохранены — ссылки на
+  листы и сценарии v1 ведут туда же.
 - **Схема `cm`** — `Data/<Модуль>/` (сущности и `IEntityTypeConfiguration` рядом), спецификация —
   [SCHEMA.md](../docs/v2/SCHEMA.md). Первая миграция — `InitialCmSchema`; применена на ветке `dev`.
   Миграции не применяются при старте сервера: на прод их накатывает Job хука Argo CD (см. «Деплой»), на `dev` —
@@ -158,7 +155,6 @@ JWT, автовход) и [Server/Access/CLAUDE.md](CampaignManager.Server/Acces
 ## Тесты
 
 - `UI.Tests` — UI-кит на bUnit (поведение компонентов и служб; вёрстку проверяет браузер).
-- `Migrate.Tests` — перенос v1 → v2: листы v1 (обезличенные) и прогон целиком на своей базе из `CM_TEST_DB`.
 - `Core.Tests` — правила книги (тесты T0.2, перенесённые на `Core`; кости — `ScriptedDice`, страница книги —
   `[Trait("page", …)]`, находка — `[Trait("finding", "F-…")]`); `Server.Tests` — API через `ApiClient` на `WebApplicationFactory`
   (окружение `Testing`, чтобы не подхватить `appsettings.Development.json`) и тест архитектуры.
@@ -338,7 +334,6 @@ https://localhost:<порт>/dev/login?as=keeper&returnUrl=/scenarios
   (PR в dmnet-gitops). Несекретное (`Minio__Endpoint`, `Minio__BucketName`…) — в `env` Deployment.
 - **Базы.** Прод — ветка Neon `main` (настоящие данные), разработка — `dev` (её можно сбросить от `main`:
   `neonctl branches reset dev --parent` — после этого в `dev` сразу прод-данные, схема `cm` уже есть).
-  Перенос T1.3 на `main` больше не запускать: он стирает данные игры (`--reset`).
 - **Миграции на прод накатывает выкатка** (с 2026-10-11). В dmnet-gitops (`workloads/campaign-manager/migrate-job.yaml`)
   стоит Job `cm-migrate` с хуком Argo CD `PreSync`: на том же образе и с тем же секретом, что сервер, он запускает
   `dotnet CampaignManager.Server.dll migrate` (`Platform/MigrateCommand`: накатить и выйти) **до** замены Deployment.

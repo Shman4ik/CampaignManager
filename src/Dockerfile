@@ -11,8 +11,8 @@ LABEL org.opencontainers.image.source="https://github.com/Shman4ik/CampaignManag
       org.opencontainers.image.description="CampaignManager 2.0"
 USER $APP_UID
 WORKDIR /app
+# Порт 8080 задаёт сам базовый образ (ASPNETCORE_HTTP_PORTS): свой ASPNETCORE_URLS давал предупреждение на каждом старте.
 EXPOSE 8080
-ENV ASPNETCORE_URLS=http://+:8080
 ENTRYPOINT ["dotnet", "CampaignManager.Server.dll"]
 
 # Node — для Tailwind: MSBuild-таргет в CampaignManager.UI.csproj сам ставит пакеты (npm ci по

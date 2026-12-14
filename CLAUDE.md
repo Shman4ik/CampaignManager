@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project Overview
 
 CampaignManager — менеджер игр Call of Cthulhu 7e: кампании и журнал, лист сыщика, помощник создания, сценарии с режимом
-игры, бой и погоня, ширма, фонотека, справочники. **.NET 11 (с 2026-11-14; EF Core пока 10.x — ждёт провайдер Npgsql), Blazor WebAssembly поверх HTTP API (`/api/v1`), PostgreSQL
+игры, бой и погоня, ширма, фонотека, справочники. **.NET 11 и EF Core 11, Blazor WebAssembly поверх HTTP API (`/api/v1`), PostgreSQL
 (Neon) через EF Core, Auth0.** Прод — https://cthulhu.dmnet.dev (отдельного beta-стенда нет — погашен 2026-10-05).
 
 Это «2.0»: первая версия (Blazor Server, `CampaignManager.Web`) работала до 2026-10-04 и удалена из репозитория в T3.3

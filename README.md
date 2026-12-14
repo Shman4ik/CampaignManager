@@ -18,8 +18,8 @@
 | Папка | Что там |
 |---|---|
 | `src/` | приложение: `Core` (правила книги, документы), `Contracts`, `ApiClient`, `Data` (EF, схема `cm`), `Server` (API и хост), `UI` (Razor-компоненты), `Web.Client` (хост WebAssembly) |
-| `tests/` | `Core.Tests` (правила книги), `Server.Tests` (API на Postgres), `UI.Tests` (bUnit), `Migrate.Tests` |
-| `tools/` | `CampaignManager.Migrate` — перенос данных первой версии в схему `cm`; `auth0/` — страница входа Auth0 |
+| `tests/` | `Core.Tests` (правила книги), `Server.Tests` (API на Postgres), `UI.Tests` (bUnit) |
+| `tools/` | `auth0/` — страница входа Auth0; `check-styles-fingerprint.ps1` — проверка отпечатка стилей |
 | `docs/` | дизайн-система (`design-system.md`), план и история 2.0 (`v2/`), исходники логотипа (`assets/`) |
 
 Правила работы с кодом — [src/CLAUDE.md](src/CLAUDE.md) и `CLAUDE.md` модулей.
