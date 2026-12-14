@@ -33,9 +33,6 @@
 - **Версии пакетов** — только в корневом `Directory.Packages.props`, в csproj без `Version`.
   Включено транзитивное закрепление: без него Npgsql тянул EF 10.0.4, а EF Design — 10.0.12, и
   сервер падал с CS1705. Новый пакет EF — закреплять там же.
-- **Корневые `Directory.*.props` для проектов v1 выключены по имени** (`IsCampaignManagerV1`):
-  Dockerfile v1 делает `COPY . .`, и центральные версии уронили бы его `PackageReference` с
-  `Version`. Список уходит вместе с v1 в T3.3.
 
 ## Хост и страницы
 
@@ -63,8 +60,8 @@
   (Debug — Development, publish — Production). Тест `App_page_tells_client_the_server_environment`.
 - **Межсайтовые запросы** проверяет middleware .NET 11 по `Sec-Fetch-Site`/`Origin` — `UseAntiforgery` в конвейере нет
   ([Server/Identity/CLAUDE.md](CampaignManager.Server/Identity/CLAUDE.md), «Межсайтовые запросы»).
-- **EF Core — 10.x на .NET 11**: у провайдера Npgsql нет стабильной версии под EF 11 (`Directory.Packages.props`).
-  Dependabot предложит EF 11 раньше — не сливать, пока не вышел `Npgsql.EntityFrameworkCore.PostgreSQL` 11.0.0.
+- **EF Core 11, `Npgsql.EntityFrameworkCore.PostgreSQL`, `EFCore.NamingConventions` и `DataProtection.EntityFrameworkCore`** — одной
+  мажорной версии, поднимаются вместе: Dependabot предлагает их порознь, и такие PR не собираются.
 - Новые анализаторы Blazor при `-warnaserror`: `BL0012` — лишний `StateHasChanged` в обработчике события и методе
   жизненного цикла (метод, который зовут ещё и снаружи, делится на обработчик без него и публичный с ним — `RowMenu.Close`,
   `AsyncContent.ReloadAsync`); `BL0016` — JS-вызов в `OnAfterRenderAsync` обязан стоять в `try/catch`.

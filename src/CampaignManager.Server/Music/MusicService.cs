@@ -58,7 +58,7 @@ public sealed class MusicService(
         }
 
         var json = JsonSerializer.Serialize(tags);
-        await db.Database.ExecuteSqlInterpolatedAsync(
+        await db.Database.ExecuteSqlAsync(
             $"""
              insert into cm.user_preferences (user_id, key, value, updated_at)
              values ({user.Id}, {PreferenceKeys.MusicPinnedTags}, {json}::jsonb, now())
