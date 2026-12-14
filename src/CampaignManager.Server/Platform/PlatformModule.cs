@@ -66,12 +66,16 @@ public static class PlatformModule
 
         // UseWebAssemblyDebugging и inspectUri в launchSettings.json в .NET 11 не нужны: отладчик WebAssembly
         // запускают сами Visual Studio и VS Code (ASPDEPR011).
-        if (!app.Environment.IsDevelopment())
+        // За прокси TLS снимает и на https перенаправляет Traefik: порта https у сервера там нет, и UseHttpsRedirection
+        // ничего не делал, только предупреждал об этом в логе.
+        if (app.Environment.IsDevelopment())
+        {
+            app.UseHttpsRedirection();
+        }
+        else
         {
             app.UseHsts();
         }
-
-        app.UseHttpsRedirection();
         return app;
     }
 
